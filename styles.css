@@ -494,3 +494,4 @@ button{ font-family:inherit; cursor:pointer; }
 .about-page .ab-closing h3{color:var(--blue-600)}
 @media(max-width:850px){.about-page .ab-grid{grid-template-columns:repeat(2,1fr)}.about-page .ab-trainer{grid-template-columns:1fr}}
 @media(max-width:550px){.about-page .ab-grid,.about-page .ab-stats{grid-template-columns:1fr}.about-page .ab-motto h3{font-size:26px}.about-page .ab-trainer{padding:25px}}
+.page-form select,.page-form textarea{width:100%}.consent{margin:8px 0 16px;font-size:14px}

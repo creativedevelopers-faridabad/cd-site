@@ -91,10 +91,28 @@ const form = document.getElementById("enquiryForm");
 const status = document.getElementById("formStatus");
 const submitBtn = document.getElementById("submitBtn");
 
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
+const todayISO = new Date().toISOString().slice(0, 10);
+document.querySelectorAll('input[type="email"]').forEach((i) => { i.pattern = "[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}"; i.title = "Enter a valid email address, like name@example.com"; });
+document.querySelectorAll('input[data-min="today"]').forEach((i) => { i.min = todayISO; });
+const sd = document.getElementById("sdate"), ed = document.getElementById("edate");
+if (sd && ed) sd.addEventListener("change", () => { ed.min = sd.value || todayISO; });
+
+function validateForm(f) {
+  const email = f.querySelector('[name="Email"]');
+  if (email && !EMAIL_RE.test(email.value.trim())) return "Please enter a valid email address.";
+  const consent = f.querySelector('[name="Consent"]');
+  if (consent && !consent.checked) return "Please accept the privacy policy to continue.";
+  if (sd && ed && ed.value && sd.value && ed.value < sd.value) return "The end date cannot be before the start date.";
+  return "";
+}
+
 form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   status.className = "form-status";
   status.textContent = "";
+  const problem = validateForm(form);
+  if (problem) { status.className = "form-status err"; status.textContent = problem; return; }
 
   if (SHEET_ENDPOINT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE")) {
     status.className = "form-status err";
@@ -104,6 +122,7 @@ form?.addEventListener("submit", async (e) => {
 
   const data = Object.fromEntries(new FormData(form).entries());
   if (data.website) return;
+  data["Source Page"] = location.pathname.split("/").pop() || "index.html";
   data["Submitted At"] = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
 
   submitBtn.disabled = true;
