@@ -460,3 +460,37 @@ button{ font-family:inherit; cursor:pointer; }
   .nav-toggle{ display:block; }
 }
 .page-form{max-width:720px}.page-form input:not([type]),.page-form input,textarea,#q,#cat{padding:12px;border:1px solid var(--gray-200);border-radius:var(--radius-sm);font:inherit}.page-form .field input,textarea{width:100%}.page-form input[type=checkbox]{width:auto}.hp{position:absolute;left:-9999px}.bul{list-style:disc;padding-left:20px;margin-bottom:24px}summary{cursor:pointer;font-weight:600}@media(max-width:600px){.page-form .form-grid{grid-template-columns:1fr}}
+
+/* ---- About page ---- */
+.about-page .ab-label{display:inline-block;color:var(--blue-700);background:var(--blue-50);padding:7px 18px;border-radius:30px;font-size:13px;font-weight:700;letter-spacing:1px;margin-bottom:18px}
+.about-page .ab-intro{text-align:center;max-width:850px;margin:0 auto 65px}
+.about-page .ab-intro h1{margin-bottom:22px}
+.about-page .ab-intro h1 span{color:var(--blue-600)}
+.about-page .ab-intro p,.about-page .ab-desc,.about-page .ab-card p,.about-page .ab-trainer p,.about-page .ab-stat p,.about-page .ab-closing p{color:var(--gray-600)}
+.about-page .ab-intro p{font-size:17px;margin-bottom:15px}
+.about-page .ab-motto{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:var(--white);text-align:center;padding:55px 25px;border-radius:var(--radius-lg);margin-bottom:75px}
+.about-page .ab-motto h2{font-size:15px;letter-spacing:3px;text-transform:uppercase;opacity:.85;margin-bottom:15px}
+.about-page .ab-motto h3{font-size:35px;margin-bottom:15px;color:var(--white)}
+.about-page .ab-motto p{color:var(--blue-100);max-width:650px;margin:auto}
+.about-page .ab-philosophy{text-align:center;margin-bottom:75px}
+.about-page .ab-desc{margin:12px 0 35px}
+.about-page .ab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.about-page .ab-card{padding:30px 22px;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:var(--white);transition:.3s ease}
+.about-page .ab-card:hover{transform:translateY(-7px);box-shadow:0 12px 30px rgba(28,31,35,.09);border-color:var(--lime-500)}
+.about-page .ab-icon{width:60px;height:60px;background:var(--blue-50);border-radius:15px;display:flex;justify-content:center;align-items:center;font-size:27px;margin:0 auto 18px}
+.about-page .ab-card h3{margin-bottom:10px}
+.about-page .ab-card p{font-size:14px}
+.about-page .ab-trainer{display:grid;grid-template-columns:1fr 1.5fr;gap:45px;align-items:center;background:var(--blue-50);border-radius:var(--radius-lg);padding:45px;margin-bottom:70px}
+.about-page .ab-photo{min-height:280px;background:linear-gradient(135deg,var(--blue-100),var(--blue-500));border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:64px;font-weight:700}
+.about-page .ab-trainer h3{color:var(--blue-600);margin-bottom:15px}
+.about-page .ab-trainer h2{margin-bottom:12px}
+.about-page .ab-trainer p{margin-bottom:15px}
+.about-page .ab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;margin-bottom:70px}
+.about-page .ab-stat{padding:25px;border:1px solid var(--gray-200);border-radius:var(--radius-md)}
+.about-page .ab-stat h2{font-size:36px;color:var(--blue-600);margin-bottom:5px}
+.about-page .ab-closing{text-align:center;padding:25px 20px 0}
+.about-page .ab-closing h2{margin-bottom:15px}
+.about-page .ab-closing p{max-width:750px;margin:0 auto 24px}
+.about-page .ab-closing h3{color:var(--blue-600)}
+@media(max-width:850px){.about-page .ab-grid{grid-template-columns:repeat(2,1fr)}.about-page .ab-trainer{grid-template-columns:1fr}}
+@media(max-width:550px){.about-page .ab-grid,.about-page .ab-stats{grid-template-columns:1fr}.about-page .ab-motto h3{font-size:26px}.about-page .ab-trainer{padding:25px}}

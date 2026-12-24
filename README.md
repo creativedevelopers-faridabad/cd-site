@@ -43,3 +43,9 @@ No build step — it's ready to upload as-is.
 - [ ] Check the enquiry lands in the Google Sheet.
 - [ ] Update the phone number / links in `index.html` if anything changes.
 - [ ] If you buy a custom domain, point it at the Pages project from the Custom Domains tab.
+
+## 4. Update website on Github
+
+- git add .
+- git commit -m "Updated website"
+- git push
