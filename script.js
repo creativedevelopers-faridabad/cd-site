@@ -35,7 +35,9 @@ const courses = [
 ];
 
 const grid = document.getElementById("courseGrid");
-if (grid) grid.innerHTML = courses.map(([tag, name, desc]) => `
+const featured = grid && grid.dataset.featured ? grid.dataset.featured.split(",") : null;
+const shown = featured ? courses.filter((c) => featured.includes(c[1])) : courses;
+if (grid) grid.innerHTML = shown.map(([tag, name, desc]) => `
   <div class="course-card">
     <span class="tag">${tag}</span>
     <h4>${name}</h4>
@@ -150,3 +152,22 @@ form?.addEventListener("submit", async (e) => {
 
 const q=document.getElementById("q"),cat=document.getElementById("cat");
 if(q){const f=()=>document.querySelectorAll(".item").forEach(i=>i.hidden=!(i.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!cat.value||i.dataset.c===cat.value)));q.oninput=cat.onchange=f;}
+
+/* Cookie consent (Google tag runs in denied mode until accepted) */
+(function cdConsent() {
+  const KEY = "cd_cookie_consent";
+  const set = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const apply = (v) => { const s = v === "granted" ? "granted" : "denied"; if (window.gtag) gtag("consent", "update", { ad_storage: s, analytics_storage: s, ad_user_data: s, ad_personalization: s }); };
+  function show() {
+    if (document.getElementById("cookieBanner")) return;
+    const b = document.createElement("div");
+    b.id = "cookieBanner"; b.className = "cookie-banner"; b.setAttribute("role", "dialog"); b.setAttribute("aria-label", "Cookie consent");
+    b.innerHTML = '<p>We use Google analytics and advertising cookies to understand how the site is used. You can accept or reject them. See our <a href="privacy-policy.html"><u>privacy policy</u></a>.</p><div><button class="btn btn-primary" data-c="granted">Accept</button> <button class="btn btn-outline" data-c="denied">Reject</button></div>';
+    b.addEventListener("click", (e) => { const v = e.target.dataset && e.target.dataset.c; if (!v) return; set(v); apply(v); b.remove(); });
+    document.body.appendChild(b);
+  }
+  const saved = get();
+  if (saved) apply(saved); else show();
+  document.querySelectorAll("[data-cookie-settings]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); show(); }));
+})();
