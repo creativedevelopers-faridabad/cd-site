@@ -22,20 +22,23 @@
     <link rel="stylesheet" href="styles.css" />
 
     <!-- Google Analytics -->
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=AW-1025797521"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
+    <!-- 1. Google AdSense Script -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7053776871056547"
+          crossorigin="anonymous"></script>
 
-      gtag("config", "AW-1025797521");
-    </script>
+  <!-- 2. Combined Google Tag (gtag.js) for GA4 & Google Ads -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JMFYR60S6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    // Google Analytics 4 Configuration
+    gtag('config', 'G-8JMFYR60S6');
+
+    // Google Ads Configuration
+    gtag('config', 'AW-1025797521');
+  </script>
     <!-- Google Analytics -->
   </head>
   <body>
