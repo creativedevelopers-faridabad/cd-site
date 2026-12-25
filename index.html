@@ -18,6 +18,7 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('js', new Date());
 
       gtag('config', 'AW-1025797521');
@@ -58,14 +59,14 @@
   <div class="wrap">
     <div class="hero-copy">
       <span class="hero-eyebrow"><span class="dot"></span>MSME-registered · Faridabad · 100% Online</span>
-      <h1>Learn to code.<br>Get <span class="accent">placed.</span></h1>
+      <h1>Learn to code.<br>Become <span class="accent">placement ready.</span></h1>
       <p class="hero-sub">Live instructor-led training in Full Stack, Java, Python, Data Analytics &amp; more — taught by a 20+ year industry trainer, over Google Meet and unlisted YouTube live, for individuals and college batches alike.</p>
       <div class="hero-actions">
         <a href="#enquire" class="btn btn-primary">Get Free Counselling</a>
         <a href="https://wa.me/+919266741889?text=I%20viewed%20your%20site%20and%20want%20to%20enquire.%20Kindly%20reply." class="btn btn-ghost">WhatsApp Us NOW!!</a>
       </div>
       <div class="hero-stats">
-        <div><strong>5000+</strong><span>Students trained</span></div>
+        <div><strong>500+</strong><span>Students trained</span></div>
         <div><strong>7+</strong><span>College MoUs</span></div>
         <div><strong>20+</strong><span>Yrs trainer experience</span></div>
         <div><strong>₹499</strong><span>Group batches / month</span></div>
@@ -106,10 +107,11 @@
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">courses.list()</div>
-      <h2>One institute, every stack you need</h2>
-      <p>From core programming fundamentals to full production-ready web stacks and data tools — pick a single course or a full track.</p>
+      <h2>Popular courses</h2>
+      <p>A few of our most-requested courses. See the full list for every subject and track.</p>
     </div>
-    <div class="course-grid" id="courseGrid"><!-- injected by script.js --></div>
+    <div class="course-grid" id="courseGrid" data-featured="Java,Python,React.js,SQL,PowerBI"><!-- injected by script.js --></div>
+    <p class="page-cta"><a class="btn btn-primary" href="courses.html">View all courses</a> <a class="btn btn-outline" href="crash-courses.html">Crash courses</a></p>
   </div>
 </section>
 
@@ -173,12 +175,13 @@
 <section class="section why" id="trainers">
   <div class="wrap">
     <div class="section-head">
-      <div class="eyebrow">team.leads()</div>
-      <h2>Know our Co-Founders</h2>
+      <div class="eyebrow">faculty.meet()</div>
+      <h2>Meet our faculty</h2>
+      <p>Experienced trainers who teach with coding exercises, assignments and projects.</p>
     </div>
     <div class="trainer-grid">
       <div class="trainer-card">
-        <div class="trainer-avatar">AP</div>
+        <div class="trainer-avatar">AP<img src="assets/faculty/abhishek-paul.jpg" alt="Abhishek Paul" loading="lazy" onerror="this.remove()"></div>
         <div>
           <h4>Abhishek Paul</h4>
           <span class="trainer-role">MCA · Co-founder &amp; Lead Trainer</span>
@@ -186,13 +189,35 @@
         </div>
       </div>
       <div class="trainer-card">
-        <div class="trainer-avatar">SM</div>
+        <div class="trainer-avatar">RS<img src="assets/faculty/rahul-sharma.jpg" alt="Rahul Sharma" loading="lazy" onerror="this.remove()"></div>
         <div>
-          <h4>Saavi Malik</h4>
-          <span class="trainer-role">MBA · Co-founder — Marketing &amp; Academic Counseling Head</span>
-          <p>20+ years in academic counseling and marketing, including 12+ years leading marketing and counseling functions at Aptech.</p>
+          <h4>Rahul Sharma</h4>
+          <span class="trainer-role">M.Tech (Computer Science) · Senior Data Analyst &amp; Trainer</span>
+          <p>9+ years of experience in Data Analytics, Power BI, SQL, Python, Advanced Excel and data visualization. Specializes in practical, industry-oriented training and real-world analytics projects.</p>
         </div>
       </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar">AV<img src="assets/faculty/amit-verma.jpg" alt="Amit Verma" loading="lazy" onerror="this.remove()"></div>
+        <div>
+          <h4>Amit Verma</h4>
+          <span class="trainer-role">B.Tech (Computer Science) · MERN Stack Developer &amp; Trainer</span>
+          <p>7+ years of experience in Full Stack Web Development using MongoDB, Express.js, React.js and Node.js. Experienced in building dynamic web applications, REST APIs and hands-on project-based training.</p>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar">VS<img src="assets/faculty/vikas-singh.jpg" alt="Vikas Singh" loading="lazy" onerror="this.remove()"></div>
+        <div>
+          <h4>Vikas Singh</h4>
+          <span class="trainer-role">MCA · Full Stack Java &amp; Python Developer Trainer</span>
+          <p>6+ years of experience in Java, Spring Boot, Python, Django, MySQL and backend development. Focuses on programming fundamentals, application development, problem-solving and practical industry projects.</p>
+        </div>
+      </div>
+      <!-- ADD FACULTY MEMBER: copy this card, edit the text, add photo as assets/faculty/<file>.jpg
+      <div class="trainer-card">
+        <div class="trainer-avatar">XX<img src="assets/faculty/file-name.jpg" alt="Name" loading="lazy" onerror="this.remove()"></div>
+        <div><h4>Name</h4><span class="trainer-role">Qualification · Role</span><p>Two-line introduction.</p></div>
+      </div>
+      -->
     </div>
   </div>
 </section>
